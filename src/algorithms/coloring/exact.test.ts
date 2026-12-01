@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exact } from './exact';
-import { complete, cycle, petersen } from './graphs';
+import { complete, cycle, fromEdges, petersen } from './graphs';
 import { ALGORITHMS } from './index';
 import { cliqueLowerBound, isValidColoring } from './validate';
 
@@ -20,16 +20,30 @@ describe('exact', () => {
     }
   });
 
-  it('tăng k khi cận dưới clique chưa đủ và ghi các bước của nghiệm cuối', () => {
-    const adj = petersen();
+  it('bỏ các bước của lượt thử k thất bại', () => {
+    const adj = cycle(5);
     expect(cliqueLowerBound(adj)).toBe(2);
 
     const result = exact(adj);
     expect(result.k).toBe(3);
-    expect(isValidColoring(adj, result.colors)).toBe(true);
-    expect(result.steps.map(({ vertex }) => vertex).sort((a, b) => a - b)).toEqual(adj.map((_, i) => i));
-    for (const { vertex, color } of result.steps) {
-      expect(color).toBe(result.colors[vertex]);
-    }
+    expect(result.steps.map(({ color }) => color)).toEqual([0, 1, 0, 1, 2]);
+    expect(exact(petersen()).k).toBe(3);
+  });
+
+  it('ghi bước gỡ màu trong lượt thành công để animation phát lại được nghiệm', () => {
+    // Thứ tự theo bậc tô đỉnh 0 và 1 trước, buộc đổi màu đỉnh 1 khi thử 2 màu.
+    const adj = fromEdges(6, [[0, 3], [0, 5], [1, 2], [1, 4], [2, 3]]);
+    const result = exact(adj);
+
+    expect(result.k).toBe(2);
+    expect(result.steps.filter(({ color }) => color === -1)).toEqual([
+      { vertex: 2, color: -1, note: 'Quay lui: bỏ màu đỉnh 2' },
+      { vertex: 1, color: -1, note: 'Quay lui: bỏ màu đỉnh 1' },
+    ]);
+
+    const replay = Array<number>(adj.length).fill(-1);
+    for (const { vertex, color } of result.steps) replay[vertex] = color;
+    expect(replay).toEqual(result.colors);
+    expect(isValidColoring(adj, replay)).toBe(true);
   });
 });
