@@ -1,5 +1,6 @@
 import type { Coloring } from '../../core/types';
 import { dsatur } from './dsatur';
+import { exact } from './exact';
 import { greedy } from './greedy';
 
 /** Hợp đồng chung: mọi thuật toán tô màu đều có dạng này. */
@@ -9,4 +10,5 @@ export type ColoringAlgorithm = (adj: number[][]) => Coloring;
 export const ALGORITHMS: Record<string, ColoringAlgorithm> = {
   greedy,
   dsatur,
+  exact,
 };
