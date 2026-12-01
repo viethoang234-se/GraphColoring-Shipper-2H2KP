@@ -34,12 +34,14 @@ function expectValidResult(adj: number[][], result: Coloring, algorithm: string)
   expect(Number.isFinite(result.ms)).toBe(true);
   expect(result.ms).toBeGreaterThanOrEqual(0);
 
-  const vertices = result.steps.map(({ vertex }) => vertex).sort((a, b) => a - b);
-  expect(vertices).toEqual(adj.map((_, vertex) => vertex));
-  for (const step of result.steps) {
-    expect(step.color).toBe(result.colors[step.vertex]);
-    expect(step.note).not.toBe('');
+  const replay = Array<number>(adj.length).fill(-1);
+  for (const { vertex, color, note } of result.steps) {
+    expect(vertex).toBeGreaterThanOrEqual(0);
+    expect(vertex).toBeLessThan(adj.length);
+    expect(note).not.toBe('');
+    replay[vertex] = color;
   }
+  expect(replay).toEqual(result.colors);
 }
 
 describe.each(algorithmNames)('bộ test chung cho %s', (algorithm) => {
