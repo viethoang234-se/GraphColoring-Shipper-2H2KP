@@ -1,5 +1,6 @@
 import type { Coloring } from '../../core/types';
 import { dsatur } from './dsatur';
+import { exact } from './exact';
 import { greedy } from './greedy';
 import { welshPowell } from './welshPowell';
 
@@ -11,4 +12,5 @@ export const ALGORITHMS: Record<string, ColoringAlgorithm> = {
   greedy,
   welshPowell,
   dsatur,
+  exact,
 };
