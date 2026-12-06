@@ -1,0 +1,10 @@
+[
+  {"id": "H01", "pos": {"lat": 10.763, "lng": 106.70028}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "dong-lanh"},
+  {"id": "H02", "pos": {"lat": 10.77091, "lng": 106.69914}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "dong-lanh"},
+  {"id": "H03", "pos": {"lat": 10.76468, "lng": 106.69204}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "dong-lanh"},
+  {"id": "H04", "pos": {"lat": 10.76896, "lng": 106.69627}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "H05", "pos": {"lat": 10.76985, "lng": 106.70293}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "H06", "pos": {"lat": 10.77572, "lng": 106.70665}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "H07", "pos": {"lat": 10.76821, "lng": 106.69901}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "thuong"},
+  {"id": "H08", "pos": {"lat": 10.76633, "lng": 106.70553}, "window": {"start": 480, "end": 720}, "serviceMin": 5, "category": "thuong"}
+]

@@ -1,0 +1,8 @@
+[
+  {"id": "X01", "pos": {"lat": 10.79524, "lng": 106.68923}, "window": {"start": 480, "end": 900}, "serviceMin": 5, "category": "thuong"},
+  {"id": "X02", "pos": {"lat": 10.79501, "lng": 106.69182}, "window": {"start": 480, "end": 900}, "serviceMin": 5, "category": "thuong"},
+  {"id": "X03", "pos": {"lat": 10.79522, "lng": 106.68651}, "window": {"start": 480, "end": 900}, "serviceMin": 5, "category": "thuong"},
+  {"id": "X04", "pos": {"lat": 10.76184, "lng": 106.70844}, "window": {"start": 480, "end": 900}, "serviceMin": 5, "category": "thuong"},
+  {"id": "X05", "pos": {"lat": 10.76403, "lng": 106.70773}, "window": {"start": 480, "end": 900}, "serviceMin": 5, "category": "thuong"},
+  {"id": "X06", "pos": {"lat": 10.76447, "lng": 106.70523}, "window": {"start": 480, "end": 900}, "serviceMin": 5, "category": "thuong"}
+]
