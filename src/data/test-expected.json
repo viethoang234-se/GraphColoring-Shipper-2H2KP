@@ -14,7 +14,7 @@
   },
   {
     "file": "demo-30",
-    "moTa": "Demo 30 đơn: so sánh thuật toán (n > 20 nên không chạy quay lui, χ suy ra từ ω = k)",
+    "moTa": "Demo 30 đơn: so sánh thuật toán (n > 20 nên không chạy quay lui, χ = 4 vì cận dưới clique = số màu của DSatur)",
     "soDon": 30,
     "soCanh": 43,
     "omega": 4,

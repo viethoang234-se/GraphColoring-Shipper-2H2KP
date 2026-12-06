@@ -43,7 +43,7 @@ Hiện app mới có phần nạp và xuất dữ liệu (T24); tab Đồ thị 
 - Chuyến 1: D01, D03, D05, D07, D08
 - Chuyến 2: D02, D04, D06
 
-**Lời thoại:** "ω = 2 vì có cạnh, nên cần ít nhất 2 màu; tô được 2 màu nên χ = 2, tức 2 chuyến là ít nhất."
+**Lời thoại:** "Đồ thị có cạnh nên cần ít nhất 2 màu; tô được 2 màu nên χ = 2, tức 2 chuyến là ít nhất."
 
 ## Phần 4. Khi các thuật toán cho kết quả khác nhau (1 phút 30 giây)
 
@@ -58,7 +58,7 @@ Hiện app mới có phần nạp và xuất dữ liệu (T24); tab Đồ thị 
 | Quay lui (chính xác) | 3 |
 
 **Lời thoại:** "Greedy tô theo thứ tự đơn trong file nên dùng tới 4 chuyến. Welsh–Powell và DSatur xử lý đỉnh có nhiều xung đột trước nên chỉ cần 3.
-Quay lui thử hết nên chứng minh được 3 là ít nhất (cận dưới ω = 3). Vì bài toán tô màu là NP-khó nên với nhiều đơn nhóm dùng heuristic, chỉ dùng quay lui khi có tối đa 20 đơn."
+Quay lui thử hết nên chứng minh được 3 là ít nhất (chương trình còn tìm được một clique 3 đỉnh, nên không thể ít hơn 3). Vì bài toán tô màu là NP-khó nên với nhiều đơn nhóm dùng heuristic, chỉ dùng quay lui khi có tối đa 20 đơn."
 
 ## Phần 5. Lịch trình shipper và lộ trình (1 phút)
 
@@ -70,8 +70,8 @@ Sau đó kiểm tra lại khung giờ; chuyến nào không kịp thì tách ra.
 ## Phần 6. So sánh trên 30 đơn (30 giây)
 
 **Thao tác:** bấm **Demo 30 đơn**, mở tab **So sánh thuật toán** **[chờ T27, T28]**.
-**Kết quả cần thấy:** 30 đơn, 43 cạnh; Greedy, Welsh–Powell, DSatur đều ra **4 màu** (ω = 4 nên 4 là tối ưu); quay lui không chạy vì quá 20 đơn.
-**Lời thoại:** "Với 30 đơn quay lui không còn dùng được, nhưng cận dưới ω = 4 trùng với kết quả của heuristic nên ta vẫn chắc chắn 4 chuyến là ít nhất."
+**Kết quả cần thấy:** 30 đơn, 43 cạnh; Greedy, Welsh–Powell, DSatur đều ra **4 màu** (tìm được một clique 4 đỉnh nên 4 là tối ưu); quay lui không chạy vì quá 20 đơn.
+**Lời thoại:** "Với 30 đơn quay lui không còn dùng được, nhưng chương trình tìm được một clique 4 đơn đôi một xung đột, nên cần ít nhất 4 chuyến; heuristic tô được bằng 4 nên ta vẫn chắc chắn 4 chuyến là ít nhất."
 
 ## Các tình huống phụ (dùng khi cần, hoặc để T29 kiểm thử)
 

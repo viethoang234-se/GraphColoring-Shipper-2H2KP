@@ -77,7 +77,7 @@ describe('bộ dữ liệu kiểm thử (T25)', () => {
         expect(count).toEqual(e.lyDo);
       });
 
-      it('cận dưới ω và mọi thuật toán cho cách tô hợp lệ, không ít hơn χ', () => {
+      it('cận dưới clique và mọi thuật toán cho cách tô hợp lệ, không ít hơn χ', () => {
         expect(cliqueLowerBound(g.adj)).toBe(e.omega);
         for (const [name, run] of Object.entries(ALGORITHMS)) {
           if (name === 'exact' && g.adj.length > 20) continue; // quay lui chỉ chạy tới 20 đỉnh
@@ -91,7 +91,7 @@ describe('bộ dữ liệu kiểm thử (T25)', () => {
         if (g.adj.length <= 20) {
           expect(ALGORITHMS.exact(g.adj).k).toBe(e.chi);
         } else {
-          // Quá 20 đỉnh: ω = k của DSatur thì χ nằm giữa hai số bằng nhau, nên χ = ω.
+          // Quá 20 đỉnh: cận dưới clique ≤ χ ≤ k của DSatur; hai số bằng nhau nên χ bằng chúng.
           expect(ALGORITHMS.dsatur(g.adj).k).toBe(e.omega);
           expect(e.omega).toBe(e.chi);
         }
