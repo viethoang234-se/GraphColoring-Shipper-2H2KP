@@ -19,6 +19,8 @@ Số cạnh ở trên đã thử bằng `buildConflictGraph` (T17) với quãng 
 Mỗi bộ có đáp án đã biết, ghi trong `test-expected.json`. `datasets.test.ts` chạy đúng chuỗi xử lý thật
 (ghép đơn vào nút đường → Dijkstra → đồ thị xung đột → tô màu) và đối chiếu với đáp án đó.
 
+Trường `omega` trong `test-expected.json` là cỡ clique mà `cliqueLowerBound` (tìm tham lam) trả về, tức một cận dưới của ω(G), không chắc bằng ω chính xác.
+
 | File | Số đơn | Số cạnh | χ | Ý nghĩa |
 |---|---|---|---|---|
 | `test-1-don.json` | 1 | 0 | 1 | Trường hợp biên: chỉ một đơn |
