@@ -1,0 +1,14 @@
+[
+  {"id": "S01", "pos": {"lat": 10.77014, "lng": 106.69741}, "window": {"start": 480, "end": 485}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S02", "pos": {"lat": 10.77391, "lng": 106.69705}, "window": {"start": 540, "end": 545}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S03", "pos": {"lat": 10.78438, "lng": 106.69634}, "window": {"start": 600, "end": 605}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S04", "pos": {"lat": 10.76963, "lng": 106.68823}, "window": {"start": 660, "end": 665}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S05", "pos": {"lat": 10.77679, "lng": 106.68615}, "window": {"start": 480, "end": 485}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S06", "pos": {"lat": 10.76775, "lng": 106.69035}, "window": {"start": 540, "end": 545}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S07", "pos": {"lat": 10.78012, "lng": 106.68967}, "window": {"start": 600, "end": 605}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S08", "pos": {"lat": 10.78589, "lng": 106.70235}, "window": {"start": 660, "end": 665}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S09", "pos": {"lat": 10.77647, "lng": 106.69114}, "window": {"start": 480, "end": 485}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S10", "pos": {"lat": 10.76758, "lng": 106.70395}, "window": {"start": 540, "end": 545}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S11", "pos": {"lat": 10.76288, "lng": 106.70193}, "window": {"start": 600, "end": 605}, "serviceMin": 5, "category": "thuong"},
+  {"id": "S12", "pos": {"lat": 10.77069, "lng": 106.70367}, "window": {"start": 480, "end": 485}, "serviceMin": 5, "category": "thuong"}
+]

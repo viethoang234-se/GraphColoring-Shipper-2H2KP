@@ -1,0 +1,108 @@
+[
+  {
+    "file": "demo-8",
+    "moTa": "Demo 8 đơn: giải thích bằng tay",
+    "soDon": 8,
+    "soCanh": 5,
+    "omega": 2,
+    "chi": 2,
+    "lyDo": {
+      "thoi-gian": 2,
+      "khoang-cach": 1,
+      "loai-hang": 4
+    }
+  },
+  {
+    "file": "demo-30",
+    "moTa": "Demo 30 đơn: so sánh thuật toán (n > 20 nên không chạy quay lui, χ suy ra từ ω = k)",
+    "soDon": 30,
+    "soCanh": 43,
+    "omega": 4,
+    "chi": 4,
+    "lyDo": {
+      "thoi-gian": 27,
+      "khoang-cach": 2,
+      "loai-hang": 16
+    }
+  },
+  {
+    "file": "test-1-don",
+    "moTa": "Biên: chỉ 1 đơn, không có cạnh nào",
+    "soDon": 1,
+    "soCanh": 0,
+    "omega": 1,
+    "chi": 1,
+    "lyDo": {}
+  },
+  {
+    "file": "test-khong-xung-dot",
+    "moTa": "6 đơn cách nhau trên 1 giờ, không đơn nào xung đột: 1 chuyến chở hết",
+    "soDon": 6,
+    "soCanh": 0,
+    "omega": 1,
+    "chi": 1,
+    "lyDo": {}
+  },
+  {
+    "file": "test-clique-5",
+    "moTa": "5 đơn cùng giao đúng 8:00: đồ thị đầy đủ K5, cần 5 chuyến",
+    "soDon": 5,
+    "soCanh": 10,
+    "omega": 5,
+    "chi": 5,
+    "lyDo": {
+      "thoi-gian": 10
+    }
+  },
+  {
+    "file": "test-khung-gio",
+    "moTa": "12 đơn chia 4 khung giờ (4, 3, 3, 2 đơn), mỗi khung là một clique rời nhau: χ = 4",
+    "soDon": 12,
+    "soCanh": 13,
+    "omega": 4,
+    "chi": 4,
+    "lyDo": {
+      "thoi-gian": 13
+    }
+  },
+  {
+    "file": "test-lanh-cong-kenh",
+    "moTa": "3 đơn đông lạnh + 3 đơn cồng kềnh + 2 đơn thường, khung giờ rộng: K3,3 nên cần 2 chuyến",
+    "soDon": 8,
+    "soCanh": 9,
+    "omega": 2,
+    "chi": 2,
+    "lyDo": {
+      "loai-hang": 9
+    }
+  },
+  {
+    "file": "test-xa-nhau",
+    "moTa": "3 đơn góc tây bắc + 3 đơn góc đông nam; đặt bán kính 3000 m thì 9 cặp khác cụm xung đột",
+    "tuyChon": {
+      "radiusM": 3000
+    },
+    "soDon": 6,
+    "soCanh": 9,
+    "omega": 2,
+    "chi": 2,
+    "lyDo": {
+      "khoang-cach": 9
+    }
+  },
+  {
+    "file": "test-so-sanh-15",
+    "moTa": "15 đơn hỗn hợp, Greedy theo thứ tự trong file dùng 4 màu trong khi χ = 3 (Welsh–Powell và DSatur tìm được 3)",
+    "soDon": 15,
+    "soCanh": 19,
+    "omega": 3,
+    "chi": 3,
+    "lyDo": {
+      "thoi-gian": 4,
+      "loai-hang": 15
+    },
+    "greedy": 4,
+    "welshPowell": 3,
+    "dsatur": 3
+  }
+]

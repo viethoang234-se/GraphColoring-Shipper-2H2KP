@@ -1,0 +1,17 @@
+[
+  {"id": "M01", "pos": {"lat": 10.78854, "lng": 106.68891}, "window": {"start": 660, "end": 665}, "serviceMin": 5, "category": "dong-lanh"},
+  {"id": "M02", "pos": {"lat": 10.77196, "lng": 106.69242}, "window": {"start": 540, "end": 545}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M03", "pos": {"lat": 10.76349, "lng": 106.69135}, "window": {"start": 510, "end": 570}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "M04", "pos": {"lat": 10.76515, "lng": 106.70437}, "window": {"start": 690, "end": 750}, "serviceMin": 5, "category": "dong-lanh"},
+  {"id": "M05", "pos": {"lat": 10.77408, "lng": 106.70326}, "window": {"start": 570, "end": 575}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "M06", "pos": {"lat": 10.76834, "lng": 106.70546}, "window": {"start": 570, "end": 630}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "M07", "pos": {"lat": 10.79205, "lng": 106.69818}, "window": {"start": 570, "end": 630}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M08", "pos": {"lat": 10.76749, "lng": 106.69396}, "window": {"start": 630, "end": 635}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M09", "pos": {"lat": 10.76715, "lng": 106.70415}, "window": {"start": 570, "end": 575}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M10", "pos": {"lat": 10.78446, "lng": 106.70821}, "window": {"start": 540, "end": 600}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M11", "pos": {"lat": 10.77026, "lng": 106.69745}, "window": {"start": 600, "end": 605}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M12", "pos": {"lat": 10.76293, "lng": 106.69852}, "window": {"start": 480, "end": 485}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "M13", "pos": {"lat": 10.77941, "lng": 106.68791}, "window": {"start": 570, "end": 575}, "serviceMin": 5, "category": "cong-kenh"},
+  {"id": "M14", "pos": {"lat": 10.76688, "lng": 106.68782}, "window": {"start": 540, "end": 600}, "serviceMin": 5, "category": "thuong"},
+  {"id": "M15", "pos": {"lat": 10.77371, "lng": 106.68946}, "window": {"start": 630, "end": 635}, "serviceMin": 5, "category": "dong-lanh"}
+]
