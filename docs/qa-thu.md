@@ -36,7 +36,7 @@ Dùng cho T43 và T44 (Q&A thử lần 1 và 2). Phần Q&A thật sẽ hỏi s�
 | B5 | Vì sao dùng `new Set(neighbors.filter(u !== vertex))` để tính bậc? | Bỏ khuyên và cạnh trùng để bậc đúng | `welshPowell.ts` dòng 7 |
 | B6 | Độ bão hòa của DSatur là gì? | Số màu **khác nhau** đang có ở các đỉnh kề, không phải số đỉnh kề đã tô | `dsatur.ts` dòng 17, 45 |
 | B7 | Vì sao DSatur thường tốt hơn Greedy? | Nó chọn đỉnh bị ràng buộc nhất trước, nên không bị kẹt như đỉnh M15 ở `test-so-sanh-15` | |
-| B8 | Độ phức tạp của DSatur trong code? | O(n²): mỗi vòng quét n đỉnh để chọn, không dùng hàng đợi ưu tiên | `dsatur.ts` dòng 19–31 |
+| B8 | Độ phức tạp của DSatur trong code? | Phần **chọn đỉnh** là O(n²): n vòng, mỗi vòng quét n đỉnh, không dùng hàng đợi ưu tiên. Mỗi bước còn cập nhật màu cho các đỉnh kề và sắp các màu kề để ghi mô tả từng bước, nên thời gian `ms` đo được gồm cả phần này | `dsatur.ts` dòng 19–46 |
 | B9 | Dòng 49 `new Set(colors).size - ...` để làm gì? | Đếm số màu khác nhau, trừ 1 nếu còn đỉnh chưa tô (giá trị -1) | `dsatur.ts` dòng 49 |
 | B10 | Quay lui chạy thế nào? | Với k từ cận dưới đến n: thử tô từng đỉnh theo thứ tự bậc giảm; bế tắc thì quay lại đỉnh trước và đổi màu; tô được hết thì k là sắc số | `exact.ts` dòng 37–42 |
 | B11 | Dòng 26 `Math.min(usedColors + 1, k)` làm gì? | Phá đối xứng: các màu chưa dùng đổi tên cho nhau được, nên chỉ thử thêm **một** màu mới. Giảm số nhánh rất nhiều mà vẫn đúng | `exact.ts` dòng 25–26 |
@@ -46,7 +46,7 @@ Dùng cho T43 và T44 (Q&A thử lần 1 và 2). Phần Q&A thật sẽ hỏi s�
 | B15 | Vậy vì sao kết luận χ = 4 cho `demo-30` khi không chạy quay lui? | Cận dưới (clique tham lam) = 4 và DSatur tô được bằng 4 màu, nên 4 ≤ χ ≤ 4 | `datasets.test.ts` |
 | B16 | `isValidColoring` kiểm tra gì? | Mảng màu đúng độ dài, mỗi màu là số nguyên ≥ 0, không cạnh nào nối hai đỉnh cùng màu | `validate.ts` dòng 1–16 |
 | B17 | Nêu các cận của sắc số | ω(G) ≤ χ(G) ≤ Δ(G) + 1. Định lý Brooks: nếu G liên thông, không phải đồ thị đầy đủ và không phải chu trình lẻ thì χ ≤ Δ | báo cáo mục 1.1 |
-| B18 | Vì sao hai đơn cùng khung 8:00–8:05 luôn xung đột? | Giao xong A là 8:05, cộng thời gian đi (> 0 nếu khác chỗ) thì muộn hơn giờ đóng khung của B | `test-clique-5` |
+| B18 | Vì sao hai đơn cùng khung 8:00–8:05 ở **hai nút đường khác nhau** thì xung đột? | Giao xong A là 8:05, cộng thời gian đi (> 0 vì khác chỗ) thì muộn hơn giờ đóng khung của B. Nếu cùng một nút đường thì thời gian đi bằng 0, 485 ≤ 485 nên vẫn kịp, không xung đột (xem A6) | `canFollow`, `test-clique-5` |
 
 ## C. Đường đi và lộ trình (Hải)
 
