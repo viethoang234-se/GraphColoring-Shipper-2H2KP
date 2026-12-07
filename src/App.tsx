@@ -1,7 +1,8 @@
 import { useState, type ChangeEvent } from 'react';
 import './App.css';
 import type { ConflictGraph, Order, Route } from './core/types';
-import { ConflictGraphView } from './ui/ConflictGraphView';
+import { ALGORITHMS } from './algorithms/coloring';
+import { ColoringPlayer } from './ui/ColoringPlayer';
 import { ScheduleTable } from './ui/ScheduleTable';
 import { ordersToCsv, parseOrdersCsv, parseOrdersJson } from './ui/io';
 // ?raw: Vite nạp nội dung file dưới dạng chuỗi, rồi đọc bằng parseOrdersJson như một file người dùng chọn
@@ -32,7 +33,6 @@ const FAKE_GRAPH: ConflictGraph = {
   },
 };
 const FAKE_LABELS = ['A', 'B', 'C', 'D', 'E'];
-const FAKE_COLORS = [0, 1, 0, 1, 2];
 
 // Dữ liệu giả cho T23 (3 chuyến như trong test). Sẽ thay bằng result.routes của runPipeline ở Việc 6.
 const FAKE_ROUTES: Route[] = [
@@ -52,6 +52,9 @@ const TABS: { id: Tab; label: string }[] = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('map');
+  // T26: chọn thuật toán để xem animation trên dữ liệu giả. Việc 6 sẽ dùng kết quả runPipeline thay cho dòng này.
+  const [algorithm, setAlgorithm] = useState('greedy');
+  const fakeColoring = ALGORITHMS[algorithm](FAKE_GRAPH.adj);
   const [orders, setOrders] = useState<Order[]>([]); // danh sách đơn đã nạp
   const [loadError, setLoadError] = useState<string | null>(null); // câu báo lỗi khi nạp file
 
@@ -137,7 +140,27 @@ export default function App() {
           ))}
         </nav>
         {tab === 'map' && <p>Bản đồ (TV3 làm ở T21)</p>}
-        {tab === 'conflict' && <ConflictGraphView graph={FAKE_GRAPH} labels={FAKE_LABELS} colors={FAKE_COLORS} />}
+        {tab === 'conflict' && (
+          <>
+            <label>
+              Thuật toán:{' '}
+              <select value={algorithm} onChange={(e) => setAlgorithm(e.target.value)}>
+                {Object.keys(ALGORITHMS).map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {/* key đổi theo thuật toán: React tạo ColoringPlayer mới, animation quay về bước 0 */}
+            <ColoringPlayer
+              key={fakeColoring.algorithm}
+              graph={FAKE_GRAPH}
+              labels={FAKE_LABELS}
+              coloring={fakeColoring}
+            />
+          </>
+        )}
         {tab === 'schedule' && <ScheduleTable routes={FAKE_ROUTES} />}
         {tab === 'compare' && <p>So sánh thuật toán (T27)</p>}
       </main>
