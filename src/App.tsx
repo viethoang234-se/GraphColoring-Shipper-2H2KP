@@ -1,10 +1,13 @@
 import { useState, type ChangeEvent } from 'react';
 import './App.css';
-import type { ConflictGraph, Order, Route } from './core/types';
+import type { ConflictGraph, Order, RoadGraph, Route } from './core/types';
+import { DEFAULT_OPTIONS } from './core/config';
 import { ALGORITHMS } from './algorithms/coloring';
 import { ColoringPlayer } from './ui/ColoringPlayer';
 import { ScheduleTable } from './ui/ScheduleTable';
+import { MapView } from './map/MapView';
 import { ordersToCsv, parseOrdersCsv, parseOrdersJson } from './ui/io';
+import roadData from './data/graph.json';
 // ?raw: Vite nạp nội dung file dưới dạng chuỗi, rồi đọc bằng parseOrdersJson như một file người dùng chọn
 import demo8 from './data/demo-8.json?raw';
 import demo30 from './data/demo-30.json?raw';
@@ -139,7 +142,9 @@ export default function App() {
             </button>
           ))}
         </nav>
-        {tab === 'map' && <p>Bản đồ (TV3 làm ở T21)</p>}
+        {tab === 'map' && (
+          <MapView road={roadData as RoadGraph} orders={orders} routes={[]} depot={DEFAULT_OPTIONS.depot} />
+        )}
         {tab === 'conflict' && (
           <>
             <label>
