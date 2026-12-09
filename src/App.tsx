@@ -1,6 +1,6 @@
-import { useState, type ChangeEvent } from 'react';
+import { useMemo, useState, type ChangeEvent } from 'react';
 import './App.css';
-import type { ConflictGraph, Order, RoadGraph, Route } from './core/types';
+import type { Order, RoadGraph } from './core/types';
 import { DEFAULT_OPTIONS } from './core/config';
 import { ALGORITHMS } from './algorithms/coloring';
 import { ColoringPlayer } from './ui/ColoringPlayer';
@@ -8,6 +8,7 @@ import { ScheduleTable } from './ui/ScheduleTable';
 import { MapView } from './map/MapView';
 import { ordersToCsv, parseOrdersCsv, parseOrdersJson } from './ui/io';
 import { HeroArt, LogoIcon, StepIcon } from './ui/icons';
+import { runPipeline, type PipelineResult } from './pipeline/runPipeline';
 import roadData from './data/graph.json';
 // ?raw: Vite nạp nội dung file dưới dạng chuỗi, rồi đọc bằng parseOrdersJson như một file người dùng chọn
 import demo8 from './data/demo-8.json?raw';
@@ -17,32 +18,6 @@ import demo30 from './data/demo-30.json?raw';
 const DEMOS = [
   { label: 'Demo 8 đơn', text: demo8 },
   { label: 'Demo 30 đơn', text: demo30 },
-];
-
-// Dữ liệu giả cho T22 (theo sổ tay): chu trình 5 đỉnh 0-1-2-3-4-0. Sẽ thay bằng kết quả runPipeline ở Việc 6.
-const FAKE_GRAPH: ConflictGraph = {
-  adj: [
-    [1, 4],
-    [0, 2],
-    [1, 3],
-    [2, 4],
-    [3, 0],
-  ],
-  reasons: {
-    '0-1': ['thoi-gian'],
-    '1-2': ['khoang-cach'],
-    '2-3': ['loai-hang'],
-    '3-4': ['thoi-gian', 'khoang-cach'],
-    '0-4': ['loai-hang'],
-  },
-};
-const FAKE_LABELS = ['A', 'B', 'C', 'D', 'E'];
-
-// Dữ liệu giả cho T23 (3 chuyến như trong test). Sẽ thay bằng result.routes của runPipeline ở Việc 6.
-const FAKE_ROUTES: Route[] = [
-  { color: 0, shipper: 0, shift: 0, orderIds: ['A', 'B'], path: [], lengthM: 2350, feasible: true },
-  { color: 1, shipper: 1, shift: 0, orderIds: ['C'], path: [], lengthM: 800, feasible: true },
-  { color: 3, shipper: 0, shift: 1, orderIds: ['D', 'E', 'F'], path: [], lengthM: 4120, feasible: false },
 ];
 
 /** 4 bước hướng dẫn sử dụng, mỗi bước một thẻ có hình minh họa. */
@@ -60,7 +35,7 @@ const GUIDE = [
   {
     icon: 'color',
     title: 'Xem cách chia chuyến',
-    text: 'Mở tab "Đồ thị xung đột", chọn thuật toán rồi bấm "Chạy". Đơn cùng màu đi chung một chuyến.',
+    text: 'Chọn thuật toán ở thanh phía trên, mở tab "Đồ thị xung đột" rồi bấm "Chạy" để xem tô từng đơn. Đơn cùng màu được xếp chung một nhóm.',
   },
   {
     icon: 'route',
@@ -90,13 +65,32 @@ const TABS: { id: Tab; label: string }[] = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('map');
-  // T26: chọn thuật toán để xem animation trên dữ liệu giả. Việc 6 sẽ dùng kết quả runPipeline thay cho dòng này.
+  // Thuật toán tô màu đang chọn, áp dụng cho cả bản đồ, đồ thị và lịch trình
   const [algorithm, setAlgorithm] = useState('greedy');
-  const fakeColoring = ALGORITHMS[algorithm](FAKE_GRAPH.adj);
   const [orders, setOrders] = useState<Order[]>([]); // danh sách đơn đã nạp
   const [loadError, setLoadError] = useState<string | null>(null); // câu báo lỗi khi nạp file
+  // Tăng mỗi lần nạp dữ liệu mới, để animation tô màu quay về bước 0
+  const [dataVersion, setDataVersion] = useState(0);
 
-  // Nạp một bộ dữ liệu có sẵn
+  // Chạy cả dây chuyền (T18) mỗi khi đổi dữ liệu hoặc thuật toán.
+  // useMemo: chỉ chạy lại khi orders hoặc algorithm thay đổi, không chạy lại mỗi lần vẽ giao diện.
+  const { result, runError } = useMemo((): { result: PipelineResult | null; runError: string | null } => {
+    if (orders.length === 0) return { result: null, runError: null };
+    try {
+      return { result: runPipeline(orders, roadData as RoadGraph, algorithm, DEFAULT_OPTIONS), runError: null };
+    } catch (err) {
+      return { result: null, runError: err instanceof Error ? err.message : String(err) };
+    }
+  }, [orders, algorithm]);
+
+  // Mọi chỗ nạp dữ liệu đều đi qua hàm này
+  function applyOrders(list: Order[]) {
+    setOrders(list);
+    setDataVersion((v) => v + 1);
+    // Quay lui chỉ chạy được tối đa 20 đơn: nhiều hơn thì tự đổi về Greedy
+    if (list.length > 20 && algorithm === 'exact') setAlgorithm('greedy');
+  }
+
   // Chọn file: đọc chữ trong file, theo đuôi file mà gọi hàm đọc CSV hoặc JSON (T24)
   async function handleFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -104,7 +98,7 @@ export default function App() {
     try {
       const text = await file.text();
       const parsed = file.name.toLowerCase().endsWith('.json') ? parseOrdersJson(text) : parseOrdersCsv(text);
-      setOrders(parsed);
+      applyOrders(parsed);
       setLoadError(null);
     } catch (err) {
       // File sai: giữ nguyên danh sách đơn cũ, chỉ hiện câu báo lỗi
@@ -113,9 +107,10 @@ export default function App() {
     e.target.value = ''; // cho phép chọn lại đúng file đó sau khi sửa
   }
 
+  // Nạp một bộ dữ liệu có sẵn
   function loadDemo(text: string) {
     try {
-      setOrders(parseOrdersJson(text));
+      applyOrders(parseOrdersJson(text));
       setLoadError(null);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : String(err));
@@ -241,6 +236,27 @@ export default function App() {
               File CSV cần các cột: id, lat, lng, start, end, serviceMin, category. Giờ ghi dạng HH:MM, loại hàng là
               thuong, dong-lanh hoặc cong-kenh. Bấm "Tải file mẫu" để xem ví dụ.
             </p>
+            {/* Chọn thuật toán: áp dụng cho cả bản đồ, đồ thị và lịch trình */}
+            <div className="run-bar">
+              <label className="algo-select">
+                Thuật toán
+                <select value={algorithm} onChange={(e) => setAlgorithm(e.target.value)}>
+                  {Object.keys(ALGORITHMS).map((name) => (
+                    <option key={name} value={name} disabled={name === 'exact' && orders.length > 20}>
+                      {ALGO_LABEL[name] ?? name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {result && (
+                <span className="run-summary">
+                  {result.coloring.k} màu · {result.routes.length} chuyến ·{' '}
+                  {result.routes.filter((r) => !r.feasible).length} chuyến trễ giờ ·{' '}
+                  {result.coloring.ms.toFixed(1)} ms
+                </span>
+              )}
+            </div>
+            {runError && <p className="error">{runError}</p>}
             <nav className="tabs">
               {TABS.map((t) => (
                 <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>
@@ -250,31 +266,27 @@ export default function App() {
             </nav>
             {tab === 'map' && (
               <div className="map-frame">
-                <MapView road={roadData as RoadGraph} orders={orders} routes={[]} depot={DEFAULT_OPTIONS.depot} />
+                <MapView
+                  road={roadData as RoadGraph}
+                  orders={result?.orders ?? orders}
+                  routes={result?.routes ?? []}
+                  depot={DEFAULT_OPTIONS.depot}
+                />
               </div>
             )}
-            {tab === 'conflict' && (
-              <>
-                <label className="algo-select">
-                  Thuật toán
-                  <select value={algorithm} onChange={(e) => setAlgorithm(e.target.value)}>
-                    {Object.keys(ALGORITHMS).map((name) => (
-                      <option key={name} value={name}>
-                        {ALGO_LABEL[name] ?? name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {/* key đổi theo thuật toán: React tạo ColoringPlayer mới, animation quay về bước 0 */}
+            {tab === 'conflict' &&
+              (result ? (
+                // key đổi khi đổi thuật toán hoặc nạp dữ liệu mới: animation quay về bước 0
                 <ColoringPlayer
-                  key={fakeColoring.algorithm}
-                  graph={FAKE_GRAPH}
-                  labels={FAKE_LABELS}
-                  coloring={fakeColoring}
+                  key={`${algorithm}-${dataVersion}`}
+                  graph={result.conflict}
+                  labels={result.orders.map((o) => o.id)}
+                  coloring={result.coloring}
                 />
-              </>
-            )}
-            {tab === 'schedule' && <ScheduleTable routes={FAKE_ROUTES} />}
+              ) : (
+                <p className="empty-note">Chưa có dữ liệu. Chọn file đơn hàng hoặc bấm "Demo 8 đơn".</p>
+              ))}
+            {tab === 'schedule' && <ScheduleTable routes={result?.routes ?? []} />}
             {tab === 'compare' && (
               <div className="empty-state">
                 <StepIcon kind="chart" />
