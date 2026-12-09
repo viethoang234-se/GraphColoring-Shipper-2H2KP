@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Coloring, ConflictGraph } from '../core/types';
 import { ConflictGraphView } from './ConflictGraphView';
+import { colorOf } from './palette';
 import { colorsAtStep } from './player';
 
 interface Props {
@@ -45,34 +46,73 @@ export function ColoringPlayer({ graph, labels, coloring }: Props) {
     }
   }
 
+  // Các màu (chuyến) đã xuất hiện ở bước hiện tại và số đơn mỗi màu, để làm chú thích
+  const tripCount = new Map<number, number>();
+  for (const c of colors) if (c >= 0) tripCount.set(c, (tripCount.get(c) ?? 0) + 1);
+  const trips = [...tripCount.entries()].sort((a, b) => a[0] - b[0]);
+
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
+    <div className="player">
+      <div className="player-controls">
         <button onClick={() => goTo(0)}>⏮ Về đầu</button>
         <button onClick={() => goTo(step - 1)} disabled={step === 0}>
           ◀ Lùi
         </button>
-        <button onClick={togglePlay} disabled={total === 0}>
+        <button className="btn-play" onClick={togglePlay} disabled={total === 0}>
           {running ? '⏸ Dừng' : '▶ Chạy'}
         </button>
         <button onClick={() => goTo(step + 1)} disabled={step >= total}>
           Tiến ▶
         </button>
-        <span style={{ marginLeft: 8 }}>
-          Bước {step} / {total}
+        <span className="player-step">
+          Bước <b>{step}</b> / {total}
         </span>
       </div>
       <input
         type="range"
+        className="player-range"
         min={0}
         max={total}
         value={step}
         onChange={(e) => goTo(Number(e.target.value))}
-        style={{ width: '100%', maxWidth: 480 }}
         aria-label="Chọn bước"
       />
-      <ConflictGraphView graph={graph} labels={labels} colors={colors} highlight={current?.vertex} />
-      <p>{current ? `${labels[current.vertex]}: ${current.note}` : 'Bấm Chạy để xem thuật toán tô từng đỉnh.'}</p>
+      <div className="player-body">
+        <div className="player-graph">
+          <ConflictGraphView graph={graph} labels={labels} colors={colors} highlight={current?.vertex} />
+        </div>
+        <aside className="player-info">
+          <h4>Đang làm gì?</h4>
+          {current ? (
+            <>
+              {/* Câu chính cho người xem: chuyến đánh số từ 1 */}
+              <p className="player-action">
+                <i style={{ background: colorOf(current.color) }} />
+                {current.color < 0
+                  ? `Đơn ${labels[current.vertex]} được bỏ ra để thử lại (quay lui)`
+                  : `Đơn ${labels[current.vertex]} được xếp vào Chuyến ${current.color + 1}`}
+              </p>
+              {/* Câu giải thích gốc của thuật toán (màu đánh số từ 0 như trong code) */}
+              <p className="player-detail">Chi tiết thuật toán (màu đếm từ 0): {current.note}</p>
+            </>
+          ) : (
+            <p>Bấm Chạy để xem thuật toán tô từng đỉnh.</p>
+          )}
+          <h4>Các chuyến đã chia</h4>
+          {trips.length === 0 ? (
+            <p>Chưa có đơn nào được xếp chuyến.</p>
+          ) : (
+            <ul className="trip-legend">
+              {trips.map(([c, count]) => (
+                <li key={c}>
+                  <i style={{ background: colorOf(c) }} />
+                  Chuyến {c + 1}: {count} đơn
+                </li>
+              ))}
+            </ul>
+          )}
+        </aside>
+      </div>
     </div>
   );
 }
