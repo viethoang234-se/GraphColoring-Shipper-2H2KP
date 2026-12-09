@@ -2,6 +2,7 @@ import { useState, type ChangeEvent } from 'react';
 import './App.css';
 import type { ConflictGraph, Order, RoadGraph, Route } from './core/types';
 import { DEFAULT_OPTIONS } from './core/config';
+import { OFF_MAP_M, ordersOffMap } from './ui/area';
 import { ALGORITHMS } from './algorithms/coloring';
 import { ColoringPlayer } from './ui/ColoringPlayer';
 import { ScheduleTable } from './ui/ScheduleTable';
@@ -94,6 +95,8 @@ export default function App() {
   const [algorithm, setAlgorithm] = useState('greedy');
   const fakeColoring = ALGORITHMS[algorithm](FAKE_GRAPH.adj);
   const [orders, setOrders] = useState<Order[]>([]); // danh sách đơn đã nạp
+  // KT08 (T29): đơn nằm xa mọi con đường trên bản đồ thì cảnh báo, vẫn cho nạp
+  const offMap = ordersOffMap(orders, roadData as RoadGraph);
   const [loadError, setLoadError] = useState<string | null>(null); // câu báo lỗi khi nạp file
 
   // Nạp một bộ dữ liệu có sẵn
@@ -237,6 +240,12 @@ export default function App() {
               </div>
             </div>
             {loadError && <p className="error">{loadError}</p>}
+            {offMap.length > 0 && (
+              <p className="warning">
+                Cảnh báo: {offMap.length} đơn nằm ngoài vùng bản đồ (cách đường gần nhất hơn {OFF_MAP_M / 1000} km):{' '}
+                {offMap.join(', ')}. Lộ trình của các đơn này sẽ không đúng, hãy kiểm tra lại tọa độ.
+              </p>
+            )}
             <p className="data-hint">
               File CSV cần các cột: id, lat, lng, start, end, serviceMin, category. Giờ ghi dạng HH:MM, loại hàng là
               thuong, dong-lanh hoặc cong-kenh. Bấm "Tải file mẫu" để xem ví dụ.

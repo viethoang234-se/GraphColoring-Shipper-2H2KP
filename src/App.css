@@ -321,6 +321,16 @@
   font-size: 15px;
 }
 
+/* Cảnh báo đơn nằm ngoài vùng bản đồ (KT08) */
+.site .warning {
+  margin: 4px 0 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff4d6;
+  color: #8a5a00;
+  font-size: 15px;
+}
+
 /* Dòng nhắc định dạng file */
 .data-hint {
   margin: 6px 0 4px;
