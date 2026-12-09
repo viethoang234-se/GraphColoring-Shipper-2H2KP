@@ -38,7 +38,7 @@ export function ConflictGraphView({ graph, labels, colors, highlight }: Props) {
             y1={pts[i].y}
             x2={pts[j].x}
             y2={pts[j].y}
-            stroke="#9e9e9e"
+            stroke="#b9c8c0"
             strokeWidth={2}
           >
             <title>{`${labels[i]} – ${labels[j]}: ${reasons}`}</title>
@@ -54,7 +54,7 @@ export function ConflictGraphView({ graph, labels, colors, highlight }: Props) {
             cy={p.y}
             r={14}
             fill={colorOf(colors[i] ?? -1)}
-            stroke={i === highlight ? '#000' : '#fff'}
+            stroke={i === highlight ? '#063b23' : '#fff'}
             strokeWidth={i === highlight ? 4 : 2}
           />
           <text
