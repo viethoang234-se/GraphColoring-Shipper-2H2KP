@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip } from 'react-leaflet';
 import type { LatLng, Order, RoadGraph, Route } from '../core/types';
+import { minToHhmm } from '../ui/io';
 import { colorOf } from '../ui/palette';
 
 interface Props {
@@ -8,13 +9,6 @@ interface Props {
   orders: Order[];
   routes: Route[];
   depot: LatLng;
-}
-
-/** Đổi số phút từ 0h (ví dụ 480) sang chuỗi HH:MM (08:00). */
-function formatMin(min: number): string {
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
 export function MapView({ road, orders, routes, depot }: Props) {
@@ -73,7 +67,7 @@ export function MapView({ road, orders, routes, depot }: Props) {
               <div>
                 <strong>{order.id}</strong>
                 <br />
-                Khung giờ: {formatMin(order.window.start)}–{formatMin(order.window.end)}
+                Khung giờ: {minToHhmm(order.window.start)}–{minToHhmm(order.window.end)}
                 <br />
                 {route ? `Chuyến ${route.color + 1}` : 'Chưa xếp chuyến'}
               </div>
