@@ -8,6 +8,8 @@ import { ScheduleTable } from './ui/ScheduleTable';
 import { MapView } from './map/MapView';
 import { ordersToCsv, parseOrdersCsv, parseOrdersJson } from './ui/io';
 import { HeroArt, LogoIcon, StepIcon } from './ui/icons';
+import { ALGO_LABEL } from './ui/chart';
+import { CompareChart } from './ui/CompareChart';
 import roadData from './data/graph.json';
 // ?raw: Vite nạp nội dung file dưới dạng chuỗi, rồi đọc bằng parseOrdersJson như một file người dùng chọn
 import demo8 from './data/demo-8.json?raw';
@@ -70,14 +72,6 @@ const GUIDE = [
 ] as const;
 
 const APP_NAME = 'GiaoNhanh';
-
-/** Tên thuật toán hiện cho người dùng (khớp kịch bản demo). Thuật toán mới chưa có tên thì hiện tên trong code. */
-const ALGO_LABEL: Record<string, string> = {
-  greedy: 'Greedy (tham lam)',
-  welshPowell: 'Welsh–Powell',
-  dsatur: 'DSatur',
-  exact: 'Quay lui (chính xác, tối đa 20 đơn)',
-};
 
 type Tab = 'map' | 'conflict' | 'schedule' | 'compare';
 
@@ -275,13 +269,7 @@ export default function App() {
               </>
             )}
             {tab === 'schedule' && <ScheduleTable routes={FAKE_ROUTES} />}
-            {tab === 'compare' && (
-              <div className="empty-state">
-                <StepIcon kind="chart" />
-                <h3>So sánh thuật toán</h3>
-                <p>Biểu đồ so sánh số chuyến và thời gian chạy của 4 thuật toán sẽ có ở đây (đang làm, việc T27).</p>
-              </div>
-            )}
+            {tab === 'compare' && <CompareChart />}
           </main>
         </div>
       </section>
