@@ -80,3 +80,20 @@ describe('kiểm tra thêm sau khi duyệt', () => {
     expect(parseOrdersCsv(ordersToCsv(d30))).toEqual(d30);
   });
 });
+
+// Lỗi tìm được khi kiểm thử T29 (issue của TV5)
+describe('sửa lỗi kiểm thử T29', () => {
+  it('KT07: hai đơn trùng mã thì báo lỗi, nêu vị trí cả hai đơn', () => {
+    const json = JSON.stringify([...parseOrdersCsv(CSV), ...parseOrdersCsv(CSV)]);
+    expect(() => parseOrdersJson(json)).toThrow('trùng với đơn thứ 1');
+    const csv = CSV + 'A,10.77,106.7,10:00,11:00,5,thuong\n';
+    expect(() => parseOrdersCsv(csv)).toThrow('Dòng 4: mã đơn "A" bị trùng với dòng 2');
+  });
+  it('KT10: CSV ngăn bằng dấu chấm phẩy, số thập phân viết bằng dấu phẩy, đọc ra giống bản dấu phẩy', () => {
+    const semi = `id;lat;lng;start;end;serviceMin;category
+A;10,7725;106,698;08:00;09:30;5;thuong
+B;10,78;106,70;9:15;10:00;5;dong-lanh
+`;
+    expect(parseOrdersCsv(semi)).toEqual(parseOrdersCsv(CSV));
+  });
+});
