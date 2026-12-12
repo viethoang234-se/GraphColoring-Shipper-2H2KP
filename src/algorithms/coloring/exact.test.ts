@@ -20,13 +20,22 @@ describe('exact', () => {
     }
   });
 
-  it('bỏ các bước của lượt thử k thất bại', () => {
+  it('hiện lượt thử 2 màu thất bại trước khi tô C5 bằng 3 màu', () => {
     const adj = cycle(5);
     expect(cliqueLowerBound(adj)).toBe(2);
 
     const result = exact(adj);
     expect(result.k).toBe(3);
-    expect(result.steps.map(({ color }) => color)).toEqual([0, 1, 0, 1, 2]);
+    expect(result.steps.map(({ color }) => color)).toEqual([
+      0, 1, 0, 1, -1, -1, -1, -1,
+      0, 1, 0, 1, 2,
+    ]);
+    expect(result.steps[0].note).toContain('Thử với 2 màu');
+    expect(result.steps[8].note).toContain('Thử với 3 màu');
+
+    const replay = Array<number>(adj.length).fill(-1);
+    for (const { vertex, color } of result.steps) replay[vertex] = color;
+    expect(replay).toEqual(result.colors);
     expect(exact(petersen()).k).toBe(3);
   });
 
