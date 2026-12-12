@@ -90,7 +90,7 @@ export function ColoringPlayer({ graph, labels, coloring }: Props) {
                 <i style={{ background: colorOf(current.color) }} />
                 {current.color < 0
                   ? `Đơn ${labels[current.vertex]} được bỏ ra để thử lại (quay lui)`
-                  : `Đơn ${labels[current.vertex]} được xếp vào Chuyến ${current.color + 1}`}
+                  : `Đơn ${labels[current.vertex]} được xếp vào Nhóm ${current.color + 1}`}
               </p>
               {/* Câu giải thích gốc của thuật toán (màu đánh số từ 0 như trong code) */}
               <p className="player-detail">Chi tiết thuật toán (màu đếm từ 0): {current.note}</p>
@@ -98,7 +98,7 @@ export function ColoringPlayer({ graph, labels, coloring }: Props) {
           ) : (
             <p>Bấm Chạy để xem thuật toán tô từng đỉnh.</p>
           )}
-          <h4>Các chuyến đã chia</h4>
+          <h4>Các nhóm đã chia</h4>
           {trips.length === 0 ? (
             <p>Chưa có đơn nào được xếp chuyến.</p>
           ) : (
@@ -106,7 +106,7 @@ export function ColoringPlayer({ graph, labels, coloring }: Props) {
               {trips.map(([c, count]) => (
                 <li key={c}>
                   <i style={{ background: colorOf(c) }} />
-                  Chuyến {c + 1}: {count} đơn
+                  Nhóm {c + 1}: {count} đơn
                 </li>
               ))}
             </ul>

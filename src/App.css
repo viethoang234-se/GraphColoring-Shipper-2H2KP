@@ -1,5 +1,5 @@
-/* Giao diện tông xanh lá – trắng, phong cách ứng dụng xe ôm công nghệ.
-   Bố cục khu làm việc giữ như T05: thanh điều khiển bên trái, nội dung có tab bên phải (flexbox). */
+/* Giao diện tông xanh lá – trắng.
+   Khu làm việc: thanh dữ liệu và chọn thuật toán ở trên, nội dung theo tab ở dưới. */
 
 /* index.css giới hạn #root rộng 1126px và căn giữa chữ; trang giới thiệu cần tràn hết chiều ngang */
 #root {
@@ -22,6 +22,7 @@
   --bg: #ffffff;
   --border: #dfe9e3;
   --accent: var(--green);
+  color-scheme: light; /* ô chọn, nút chọn file luôn nền sáng, kể cả khi máy đặt chế độ tối */
   color: var(--text);
   background: var(--bg);
 }
@@ -733,9 +734,17 @@
   .app {
     flex-direction: column;
   }
-  .panel {
-    width: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+}
+
+/* Thanh chọn thuật toán và tóm tắt kết quả, nằm trên các tab */
+.run-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.run-summary {
+  color: var(--green-dark);
+  font-weight: 600;
 }
