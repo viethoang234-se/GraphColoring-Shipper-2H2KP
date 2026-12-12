@@ -322,6 +322,16 @@
   font-size: 15px;
 }
 
+/* Cảnh báo đơn nằm ngoài vùng bản đồ (KT08) */
+.site .warning {
+  margin: 4px 0 0;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff4d6;
+  color: #8a5a00;
+  font-size: 15px;
+}
+
 /* Dòng nhắc định dạng file */
 .data-hint {
   margin: 6px 0 4px;
@@ -582,6 +592,62 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
+}
+
+/* Tab So sánh thuật toán (T27) */
+.compare-start {
+  padding: 40px 24px;
+  border: 2px dashed var(--mint);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.compare-start p {
+  max-width: 520px;
+  margin: 0 auto 18px;
+}
+
+/* Nút Chạy so sánh: nút chính màu xanh */
+.site .btn-run {
+  padding: 10px 26px;
+  border: none;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+}
+
+.site .btn-run:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Chú thích màu xếp thành một hàng */
+.compare-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.chart-frame {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.compare-summary {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--mint-soft);
+  color: var(--ink);
 }
 
 /* Tab chưa có nội dung */

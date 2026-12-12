@@ -72,6 +72,19 @@ function checkOrder(raw: unknown, where: string): Order {
   return order;
 }
 
+/**
+ * Mã đơn phải khác nhau (lỗi KT07 của T29): hai đơn trùng mã sẽ bị lẫn khi ghép vào bản đồ và chia chuyến.
+ * `where(i)` cho biết vị trí đơn thứ i để ghi vào câu báo lỗi.
+ */
+function checkUniqueIds(orders: Order[], where: (i: number) => string): void {
+  const firstSeen = new Map<string, number>();
+  orders.forEach((o, i) => {
+    const j = firstSeen.get(o.id);
+    if (j !== undefined) throw new Error(`${where(i)}: mã đơn "${o.id}" bị trùng với ${where(j).toLowerCase()}`);
+    firstSeen.set(o.id, i);
+  });
+}
+
 /** Đọc mảng đơn từ chuỗi JSON. Kiểm tra từng đơn: có id, tọa độ là số, start < end, loại hàng hợp lệ. */
 export function parseOrdersJson(text: string): Order[] {
   let data: unknown;
@@ -81,13 +94,21 @@ export function parseOrdersJson(text: string): Order[] {
     throw new Error('File JSON sai cú pháp, không đọc được', { cause: e }); // giữ lỗi gốc để dễ dò
   }
   if (!Array.isArray(data)) throw new Error('File JSON phải là một mảng các đơn hàng [ ... ]');
-  return data.map((item, i) => checkOrder(item, `Đơn thứ ${i + 1}`));
+  const orders = data.map((item, i) => checkOrder(item, `Đơn thứ ${i + 1}`));
+  checkUniqueIds(orders, (i) => `Đơn thứ ${i + 1}`);
+  return orders;
 }
 
-/** Đọc CSV có dòng tiêu đề id,lat,lng,start,end,serviceMin,category. Thiếu cột thì throw Error nêu tên cột. */
+/**
+ * Đọc CSV có dòng tiêu đề id,lat,lng,start,end,serviceMin,category. Thiếu cột thì throw Error nêu tên cột.
+ * Nhận cả file ngăn cách bằng dấu chấm phẩy (Excel cài tiếng Việt hay xuất kiểu này, lỗi KT10 của T29);
+ * khi đó số thập phân có thể viết bằng dấu phẩy (10,7725).
+ */
 export function parseOrdersCsv(text: string): Order[] {
   const lines = text.split(/\r?\n/); // \r?\n: chạy được cả file tạo trên Windows
-  const header = lines[0].split(',').map((h) => h.trim());
+  // Dòng tiêu đề có ';' mà không có ',' thì cả file dùng ';' để ngăn cột
+  const sep = lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
+  const header = lines[0].split(sep).map((h) => h.trim());
 
   // Tìm vị trí của từng cột bắt buộc trong dòng tiêu đề
   const missing = CSV_COLUMNS.filter((c) => !header.includes(c));
@@ -95,12 +116,17 @@ export function parseOrdersCsv(text: string): Order[] {
   const col = (name: string) => header.indexOf(name);
 
   const orders: Order[] = [];
+  const lineOf: number[] = []; // số dòng trong file của từng đơn, để báo lỗi trùng mã
   for (let i = 1; i < lines.length; i++) {
     if (lines[i].trim() === '') continue; // bỏ dòng trống (thường ở cuối file)
     const where = `Dòng ${i + 1}`; // số dòng giống khi mở file bằng Notepad
-    const cells = lines[i].split(',').map((c) => c.trim());
+    const cells = lines[i].split(sep).map((c) => c.trim());
     const get = (name: string) => cells[col(name)] ?? '';
-    const num = (name: string) => (get(name) === '' ? NaN : Number(get(name))); // ô trống không được tính là 0
+    // Ô trống không được tính là 0. File ngăn bằng ';' thì đổi dấu phẩy thập phân thành dấu chấm.
+    const num = (name: string) => {
+      const v = sep === ';' ? get(name).replace(',', '.') : get(name);
+      return v === '' ? NaN : Number(v);
+    };
 
     let start: number;
     let end: number;
@@ -123,7 +149,9 @@ export function parseOrdersCsv(text: string): Order[] {
         where,
       ),
     );
+    lineOf.push(i + 1);
   }
+  checkUniqueIds(orders, (k) => `Dòng ${lineOf[k]}`);
   return orders;
 }
 

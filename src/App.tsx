@@ -2,6 +2,7 @@ import { useMemo, useState, type ChangeEvent } from 'react';
 import './App.css';
 import type { Order, RoadGraph } from './core/types';
 import { DEFAULT_OPTIONS } from './core/config';
+import { OFF_MAP_M, ordersOffMap } from './ui/area';
 import { ALGORITHMS } from './algorithms/coloring';
 import { ColoringPlayer } from './ui/ColoringPlayer';
 import { ScheduleTable } from './ui/ScheduleTable';
@@ -9,6 +10,8 @@ import { MapView } from './map/MapView';
 import { ordersToCsv, parseOrdersCsv, parseOrdersJson } from './ui/io';
 import { HeroArt, LogoIcon, StepIcon } from './ui/icons';
 import { runPipeline, type PipelineResult } from './pipeline/runPipeline';
+import { ALGO_LABEL } from './ui/chart';
+import { CompareChart } from './ui/CompareChart';
 import roadData from './data/graph.json';
 // ?raw: Vite nạp nội dung file dưới dạng chuỗi, rồi đọc bằng parseOrdersJson như một file người dùng chọn
 import demo8 from './data/demo-8.json?raw';
@@ -46,14 +49,6 @@ const GUIDE = [
 
 const APP_NAME = 'GiaoNhanh';
 
-/** Tên thuật toán hiện cho người dùng (khớp kịch bản demo). Thuật toán mới chưa có tên thì hiện tên trong code. */
-const ALGO_LABEL: Record<string, string> = {
-  greedy: 'Greedy (tham lam)',
-  welshPowell: 'Welsh–Powell',
-  dsatur: 'DSatur',
-  exact: 'Quay lui (chính xác, tối đa 20 đơn)',
-};
-
 type Tab = 'map' | 'conflict' | 'schedule' | 'compare';
 
 const TABS: { id: Tab; label: string }[] = [
@@ -68,6 +63,8 @@ export default function App() {
   // Thuật toán tô màu đang chọn, áp dụng cho cả bản đồ, đồ thị và lịch trình
   const [algorithm, setAlgorithm] = useState('greedy');
   const [orders, setOrders] = useState<Order[]>([]); // danh sách đơn đã nạp
+  // KT08 (T29): đơn nằm xa mọi con đường trên bản đồ thì cảnh báo, vẫn cho nạp
+  const offMap = ordersOffMap(orders, roadData as RoadGraph);
   const [loadError, setLoadError] = useState<string | null>(null); // câu báo lỗi khi nạp file
   // Tăng mỗi lần nạp dữ liệu mới, để animation tô màu quay về bước 0
   const [dataVersion, setDataVersion] = useState(0);
@@ -232,6 +229,12 @@ export default function App() {
               </div>
             </div>
             {loadError && <p className="error">{loadError}</p>}
+            {offMap.length > 0 && (
+              <p className="warning">
+                Cảnh báo: {offMap.length} đơn nằm ngoài vùng bản đồ (cách đường gần nhất hơn {OFF_MAP_M / 1000} km):{' '}
+                {offMap.join(', ')}. Lộ trình của các đơn này sẽ không đúng, hãy kiểm tra lại tọa độ.
+              </p>
+            )}
             <p className="data-hint">
               File CSV cần các cột: id, lat, lng, start, end, serviceMin, category. Giờ ghi dạng HH:MM, loại hàng là
               thuong, dong-lanh hoặc cong-kenh. Bấm "Tải file mẫu" để xem ví dụ.
@@ -287,13 +290,7 @@ export default function App() {
                 <p className="empty-note">Chưa có dữ liệu. Chọn file đơn hàng hoặc bấm "Demo 8 đơn".</p>
               ))}
             {tab === 'schedule' && <ScheduleTable routes={result?.routes ?? []} />}
-            {tab === 'compare' && (
-              <div className="empty-state">
-                <StepIcon kind="chart" />
-                <h3>So sánh thuật toán</h3>
-                <p>Biểu đồ so sánh số chuyến và thời gian chạy của 4 thuật toán sẽ có ở đây (đang làm, việc T27).</p>
-              </div>
-            )}
+            {tab === 'compare' && <CompareChart />}
           </main>
         </div>
       </section>
